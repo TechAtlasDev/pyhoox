@@ -1,5 +1,5 @@
-import pyhook
-from pyhook import ExecutionStrategy
+import pyhoox
+from pyhoox import ExecutionStrategy
 
 def processor_a(data):
     print(f"[PROCESSOR A] {data}")
@@ -29,65 +29,65 @@ def main():
     print("=== Test 8: Advanced Execution Strategies Demo ===")
     
     # Register processors
-    pyhook.use("sequential_test", processor_a)
-    pyhook.use("sequential_test", processor_b) 
-    pyhook.use("sequential_test", processor_c)
+    pyhoox.use("sequential_test", processor_a)
+    pyhoox.use("sequential_test", processor_b) 
+    pyhoox.use("sequential_test", processor_c)
     
-    pyhook.use("parallel_test", processor_a)
-    pyhook.use("parallel_test", processor_b)
-    pyhook.use("parallel_test", processor_c)
+    pyhoox.use("parallel_test", processor_a)
+    pyhoox.use("parallel_test", processor_b)
+    pyhoox.use("parallel_test", processor_c)
     
-    pyhook.use("error_test", processor_a)
-    pyhook.use("error_test", error_processor)
-    pyhook.use("error_test", processor_c)
+    pyhoox.use("error_test", processor_a)
+    pyhoox.use("error_test", error_processor)
+    pyhoox.use("error_test", processor_c)
     
-    pyhook.use("conditional_test", conditional_processor)
-    pyhook.use("conditional_test", processor_a)
+    pyhoox.use("conditional_test", conditional_processor)
+    pyhoox.use("conditional_test", processor_a)
     
     print("\n--- Sequential Execution (Default) ---")
-    results = pyhook.trigger("sequential_test", "hello")
+    results = pyhoox.trigger("sequential_test", "hello")
     print(f"Results: {results}")
     
     print("\n--- Parallel Execution ---")
-    results = pyhook.trigger("parallel_test", "world", _strategy=ExecutionStrategy.PARALLEL)
+    results = pyhoox.trigger("parallel_test", "world", _strategy=ExecutionStrategy.PARALLEL)
     print(f"Parallel Results: {results}")
     
     print("\n--- Fail Fast Strategy ---")
     try:
-        results = pyhook.trigger("error_test", "fail", _strategy=ExecutionStrategy.FAIL_FAST)
+        results = pyhoox.trigger("error_test", "fail", _strategy=ExecutionStrategy.FAIL_FAST)
         print(f"Fail Fast Results: {results}")
     except Exception as e:
         print(f"[ERROR] Fail fast caught: {e}")
     
     print("\n--- Ignore Errors Strategy ---")
-    results = pyhook.trigger("error_test", "fail", _strategy=ExecutionStrategy.IGNORE_ERRORS)
+    results = pyhoox.trigger("error_test", "fail", _strategy=ExecutionStrategy.IGNORE_ERRORS)
     print(f"Ignore Errors Results: {results}")
     
     print("\n--- Conditional Execution & Return Values ---")
     
     # Short string - conditional won't trigger
-    results = pyhook.trigger_with_return("conditional_test", "hi")
+    results = pyhoox.trigger_with_return("conditional_test", "hi")
     print(f"Short string results: {results}")
     
     # Long string - conditional will trigger
-    results = pyhook.trigger_with_return("conditional_test", "hello_world")
+    results = pyhoox.trigger_with_return("conditional_test", "hello_world")
     print(f"Long string results: {results}")
     
     print("\n--- Testing Once Hooks ---")
-    pyhook.use_once("once_event", lambda x: print(f"[ONCE] This runs once: {x}"))
+    pyhoox.use_once("once_event", lambda x: print(f"[ONCE] This runs once: {x}"))
     
     print("First trigger:")
-    pyhook.trigger("once_event", "first")
+    pyhoox.trigger("once_event", "first")
     
     print("Second trigger (should not execute):")
-    pyhook.trigger("once_event", "second")
+    pyhoox.trigger("once_event", "second")
     
     print("\n--- Testing Priority with Return Values ---")
-    pyhook.use("priority_return", lambda x: f"LOW:{x}", priority=pyhook.HookPriority.LOW)
-    pyhook.use("priority_return", lambda x: f"HIGH:{x}", priority=pyhook.HookPriority.HIGH)
-    pyhook.use("priority_return", lambda x: f"NORMAL:{x}", priority=pyhook.HookPriority.NORMAL)
+    pyhoox.use("priority_return", lambda x: f"LOW:{x}", priority=pyhoox.HookPriority.LOW)
+    pyhoox.use("priority_return", lambda x: f"HIGH:{x}", priority=pyhoox.HookPriority.HIGH)
+    pyhoox.use("priority_return", lambda x: f"NORMAL:{x}", priority=pyhoox.HookPriority.NORMAL)
     
-    results = pyhook.trigger_with_return("priority_return", "test")
+    results = pyhoox.trigger_with_return("priority_return", "test")
     print(f"Priority-ordered results: {results}")
 
 if __name__ == "__main__":

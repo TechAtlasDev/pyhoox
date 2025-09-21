@@ -1,5 +1,5 @@
-import pyhook
-from pyhook.features.validation import SchemaValidator, TypeValidator, RangeValidator
+import pyhoox
+from pyhoox.features.validation import SchemaValidator, TypeValidator, RangeValidator
 
 def process_user_data(user):
     print(f"[PROCESSING] User: {user['name']}, Age: {user['age']}")
@@ -24,12 +24,12 @@ def main():
     }
     
     # Type validation
-    pyhook.use("user_signup", process_user_data, validator=user_schema)
-    pyhook.use("number_processing", process_numbers, validator=int)
-    pyhook.use("text_processing", log_strings, validator=str)
+    pyhoox.use("user_signup", process_user_data, validator=user_schema)
+    pyhoox.use("number_processing", process_numbers, validator=int)
+    pyhoox.use("text_processing", log_strings, validator=str)
     
     # Filter that doubles numbers
-    pyhook.use("number_processing", process_numbers, 
+    pyhoox.use("number_processing", process_numbers, 
                filter=lambda x: x * 2, 
                validator=lambda x: x > 0)
     
@@ -37,32 +37,32 @@ def main():
     
     # Valid user data
     valid_user = {"name": "Alice", "age": 25}
-    pyhook.trigger("user_signup", valid_user)
+    pyhoox.trigger("user_signup", valid_user)
     
     # Valid number
-    pyhook.trigger("number_processing", 5)
+    pyhoox.trigger("number_processing", 5)
     
     # Valid string  
-    pyhook.trigger("text_processing", "Hello PyHook!")
+    pyhoox.trigger("text_processing", "Hello PyHook!")
     
     print("\n--- Invalid Data Tests (should be filtered/fail) ---")
     
     try:
         # Invalid user (missing required field)
         invalid_user = {"name": "Bob"}  # Missing age
-        pyhook.trigger("user_signup", invalid_user)
+        pyhoox.trigger("user_signup", invalid_user)
     except Exception as e:
         print(f"[ERROR] User validation failed: {e}")
     
     try:
         # Invalid number (wrong type)
-        pyhook.trigger("number_processing", "not_a_number")
+        pyhoox.trigger("number_processing", "not_a_number")
     except Exception as e:
         print(f"[ERROR] Number validation failed: {e}")
     
     try:
         # Invalid string (wrong type)
-        pyhook.trigger("text_processing", 123)
+        pyhoox.trigger("text_processing", 123)
     except Exception as e:
         print(f"[ERROR] String validation failed: {e}")
 

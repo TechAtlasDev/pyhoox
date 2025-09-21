@@ -1,12 +1,12 @@
 [tool.poetry]
-name = "pyhook"
+name = "pyhoox"
 version = "2.0.0"
 description = "Advanced Python Hook System - Modular, type-safe, and feature-rich event management library"
-authors = ["techatlasdev <gjimenezdeza@gmail.com>"]
+authors = ["techatlasdev <srgoqui@gmail.com>"]
 readme = "README.md"
 license = "MIT"
-homepage = "https://github.com/techatlasdev/pyhook"
-repository = "https://github.com/techatlasdev/pyhook"
+homepage = "https://github.com/techatlasdev/pyhoox"
+repository = "https://github.com/techatlasdev/pyhoox"
 
 keywords = ["hooks", "events", "callbacks", "async", "middleware", "plugins"]
 
@@ -50,6 +50,7 @@ test7 = "tests.test7_monitoring:main"
 test8 = "tests.test8_strategies:main"
 test9 = "tests.test9_persistence:main"
 test10 = "tests.test10_complete_demo:main"
+test11 = "tests.test11:main"
 
 [build-system]
 requires = ["poetry-core"]
@@ -111,7 +112,7 @@ markers = [
 ]
 
 [tool.coverage.run]
-source = ["pyhook"]
+source = ["pyhooks"]
 omit = [
     "tests/*",
     "*/test_*",

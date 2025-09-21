@@ -1,5 +1,5 @@
 import asyncio
-import pyhook
+import pyhoox
 
 async def async_data_processor(data):
     print(f"[ASYNC] Processing {data['type']} data...")
@@ -22,23 +22,23 @@ async def main():
     print("=== Test 3: Async Hooks Demo ===")
     
     # Register async hooks
-    pyhook.use("async_processing", async_data_processor)
-    pyhook.use("async_processing", async_validator) 
-    pyhook.use("async_processing", async_logger)
+    pyhoox.use("async_processing", async_data_processor)
+    pyhoox.use("async_processing", async_validator) 
+    pyhoox.use("async_processing", async_logger)
     
     # Mix with sync hook
-    pyhook.use("async_processing", sync_notifier)
+    pyhoox.use("async_processing", sync_notifier)
     
     data = {"type": "user_data", "id": 456, "valid": True}
     
     print("\nTriggering async hooks:")
-    results = await pyhook.async_trigger("async_processing", data)
+    results = await pyhoox.async_trigger("async_processing", data)
     
     print(f"\nAsync execution results: {results}")
     
     # Test trigger_with_return
     print("\nTesting trigger_with_return:")
-    filtered_results = await pyhook.async_trigger_with_return("async_processing", data)
+    filtered_results = await pyhoox.async_trigger_with_return("async_processing", data)
     print(f"Filtered results (non-None): {filtered_results}")
 
 if __name__ == "__main__":

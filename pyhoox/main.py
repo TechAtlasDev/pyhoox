@@ -1,4 +1,4 @@
-from pyhook import hooks
+from pyhoox import hooks
 
 def use(name, func):
     if name not in hooks:

@@ -1,4 +1,4 @@
-from pyhook import trigger
+from pyhoox import trigger
 
 def main():
     print ("Bienvenido en la calculadora")

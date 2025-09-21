@@ -1,4 +1,4 @@
-from pyhook import use, trigger
+from pyhoox import use, trigger
 from .modules_test import lab1
 
 def interpreter(data):

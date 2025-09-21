@@ -1,5 +1,5 @@
-import pyhook
-from pyhook import HookPriority
+import pyhoox
+from pyhoox import HookPriority
 
 def high_priority_validator(data):
     print(f"[HIGH PRIORITY] Validating: {data}")
@@ -17,15 +17,15 @@ def cleanup_handler(data):
 def main():
     print("=== Test 2: Priority System Demo ===")
     
-    pyhook.use("data_processing", cleanup_handler, priority=HookPriority.BACKGROUND)
-    pyhook.use("data_processing", normal_priority_processor, priority=HookPriority.NORMAL)
-    pyhook.use("data_processing", high_priority_validator, priority=HookPriority.HIGH)
-    pyhook.use("data_processing", low_priority_logger, priority=HookPriority.LOW)
+    pyhoox.use("data_processing", cleanup_handler, priority=HookPriority.BACKGROUND)
+    pyhoox.use("data_processing", normal_priority_processor, priority=HookPriority.NORMAL)
+    pyhoox.use("data_processing", high_priority_validator, priority=HookPriority.HIGH)
+    pyhoox.use("data_processing", low_priority_logger, priority=HookPriority.LOW)
     
     print("\nTriggering hooks (should execute in priority order):")
-    pyhook.trigger("data_processing", {"user_id": 123, "action": "login"})
+    pyhoox.trigger("data_processing", {"user_id": 123, "action": "login"})
     
-    global_instance = pyhook.get_global_instance()
+    global_instance = pyhoox.get_global_instance()
     print(f"\nTotal hooks registered: {global_instance.get_hook_count()}")
 
 if __name__ == "__main__":

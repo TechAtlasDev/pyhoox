@@ -1,4 +1,4 @@
-import pyhook
+import pyhoox
 
 def database_logger(action, data):
     print(f"[DATABASE] {action}: {data}")
@@ -19,63 +19,63 @@ def main():
     print("=== Test 6: Namespaces & Contexts Demo ===")
     
     # Global hooks
-    pyhook.use("global_event", lambda x: print(f"[GLOBAL] {x}"))
+    pyhoox.use("global_event", lambda x: print(f"[GLOBAL] {x}"))
     
     print("\n--- Database Context ---")
-    with pyhook.namespace("database"):
+    with pyhoox.namespace("database"):
         # These hooks only exist within this namespace
-        pyhook.use("create", database_logger)
-        pyhook.use("update", database_logger) 
-        pyhook.use("delete", database_logger)
+        pyhoox.use("create", database_logger)
+        pyhoox.use("update", database_logger) 
+        pyhoox.use("delete", database_logger)
         
         # Trigger within namespace
-        pyhook.trigger("create", "user_table", {"name": "Alice", "age": 25})
-        pyhook.trigger("update", "user_table", {"id": 1, "age": 26})
-        pyhook.trigger("delete", "user_table", {"id": 1})
+        pyhoox.trigger("create", "user_table", {"name": "Alice", "age": 25})
+        pyhoox.trigger("update", "user_table", {"id": 1, "age": 26})
+        pyhoox.trigger("delete", "user_table", {"id": 1})
     
     print("\n--- Cache Context ---")
-    with pyhook.namespace("cache"):
-        pyhook.use("set", cache_handler)
-        pyhook.use("get", cache_handler)
-        pyhook.use("invalidate", cache_handler)
+    with pyhoox.namespace("cache"):
+        pyhoox.use("set", cache_handler)
+        pyhoox.use("get", cache_handler)
+        pyhoox.use("invalidate", cache_handler)
         
-        pyhook.trigger("set", "user:123", {"name": "Bob", "role": "admin"})
-        pyhook.trigger("get", "user:123")
-        pyhook.trigger("invalidate", "user:*")
+        pyhoox.trigger("set", "user:123", {"name": "Bob", "role": "admin"})
+        pyhoox.trigger("get", "user:123")
+        pyhoox.trigger("invalidate", "user:*")
     
     print("\n--- Analytics Context ---")
-    with pyhook.namespace("analytics"):
-        pyhook.use("page_view", analytics_tracker)
-        pyhook.use("click", analytics_tracker)
-        pyhook.use("conversion", analytics_tracker)
+    with pyhoox.namespace("analytics"):
+        pyhoox.use("page_view", analytics_tracker)
+        pyhoox.use("click", analytics_tracker)
+        pyhoox.use("conversion", analytics_tracker)
         
-        pyhook.trigger("page_view", "/dashboard", {"user_id": 123})
-        pyhook.trigger("click", "signup_button", {"page": "/home"})
-        pyhook.trigger("conversion", "signup", {"source": "google"}) 
+        pyhoox.trigger("page_view", "/dashboard", {"user_id": 123})
+        pyhoox.trigger("click", "signup_button", {"page": "/home"})
+        pyhoox.trigger("conversion", "signup", {"source": "google"}) 
     
     print("\n--- Nested Contexts ---")
-    with pyhook.namespace("auth"):
-        pyhook.use("login", auth_logger)
-        pyhook.use("logout", auth_logger)
+    with pyhoox.namespace("auth"):
+        pyhoox.use("login", auth_logger)
+        pyhoox.use("logout", auth_logger)
         
         # Nested admin context
-        with pyhook.namespace("admin"):
-            pyhook.use("login", admin_logger)  # Overrides auth login in this context
-            pyhook.use("user_management", admin_logger)
+        with pyhoox.namespace("admin"):
+            pyhoox.use("login", admin_logger)  # Overrides auth login in this context
+            pyhoox.use("user_management", admin_logger)
             
-            pyhook.trigger("login", "admin_user", "admin_login")
-            pyhook.trigger("user_management", "admin_user", "delete_user")
+            pyhoox.trigger("login", "admin_user", "admin_login")
+            pyhoox.trigger("user_management", "admin_user", "delete_user")
         
         # Back to auth context
-        pyhook.trigger("login", "regular_user", "normal_login")
-        pyhook.trigger("logout", "regular_user", "logout")
+        pyhoox.trigger("login", "regular_user", "normal_login")
+        pyhoox.trigger("logout", "regular_user", "logout")
     
     print("\n--- Global Event (should still work) ---")
-    pyhook.trigger("global_event", "This works everywhere!")
+    pyhoox.trigger("global_event", "This works everywhere!")
     
     # Show hook statistics
     print("\n--- Hook Statistics ---")
-    instance = pyhook.get_global_instance()
+    instance = pyhoox.get_global_instance()
     print(f"Total hooks registered: {instance.get_hook_count()}")
 
 if __name__ == "__main__":
