@@ -1,0 +1,9 @@
+include README.md
+include LICENSE
+include pyproject.toml
+recursive-include tests *.py
+recursive-include pyhook *.py
+exclude run_all_tests.py
+global-exclude *.pyc
+global-exclude __pycache__
+global-exclude .pytest_cache
