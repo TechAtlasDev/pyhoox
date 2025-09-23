@@ -37,8 +37,10 @@ class PyHook:
         
     def use(self, name: str, callback: Callable, **options) -> None:
         if asyncio.iscoroutinefunction(callback):
-            asyncio.create_task(self._async_registry.register(name, callback, **options))
+            # Las funciones async van al registro async
+            self._async_registry.register(name, callback, **options)
         else:
+            # Las funciones sync van al registro sync
             self._sync_registry.register(name, callback, **options)
         self._monitor.on_register(name, callback, **options)
         
@@ -70,7 +72,7 @@ class PyHook:
         except:
             pass
         try:
-            asyncio.create_task(self._async_registry.unregister(name, callback))
+            self._async_registry.unregister(name, callback)
         except:
             pass
         self._monitor.on_unregister(name, callback)
@@ -87,9 +89,19 @@ class PyHook:
         self._monitor.on_trigger(name, args, kwargs)
         strategy = kwargs.pop('_strategy', ExecutionStrategy.SEQUENTIAL)
         
+        all_results = []
+        
+        # Ejecutamos hooks async
         if name in self._async_registry._hooks:
-            return await self._async_registry.trigger(name, *args, _strategy=strategy, **kwargs)
-        return []
+            async_results = await self._async_registry.trigger(name, *args, _strategy=strategy, **kwargs)
+            all_results.extend(async_results)
+        
+        # También ejecutamos hooks sync en contexto async
+        if name in self._sync_registry._hooks:
+            sync_results = self._sync_registry.trigger(name, *args, _strategy=strategy, **kwargs)
+            all_results.extend(sync_results)
+        
+        return all_results
         
     def trigger_with_return(self, name: str, *args, **kwargs) -> List[Any]:
         results = self.trigger(name, *args, **kwargs)
@@ -180,6 +192,9 @@ async def async_trigger(name: str, *args, **kwargs) -> List[Any]:
 def trigger_with_return(name: str, *args, **kwargs) -> List[Any]:
     return _global_pyhook.trigger_with_return(name, *args, **kwargs)
 
+async def async_trigger_with_return(name: str, *args, **kwargs) -> List[Any]:
+    return await _global_pyhook.async_trigger_with_return(name, *args, **kwargs)
+
 def list_hooks(name: Optional[str] = None) -> Dict[str, List[HookMetadata]]:
     return _global_pyhook.list_hooks(name)
 
@@ -206,7 +221,7 @@ hooks = _global_pyhook._sync_registry._hooks
 __version__ = "2.0.0"
 
 __all__ = [
-    "use", "use_once", "remove", "trigger", "async_trigger", "trigger_with_return",
+    "use", "use_once", "remove", "trigger", "async_trigger", "trigger_with_return", "async_trigger_with_return",
     "list_hooks", "clear_hooks", "hooks",
     "hook", "before", "after", "around", "hookable", "hook_class",
     "conditional_hook", "once_hook", "priority_hook",

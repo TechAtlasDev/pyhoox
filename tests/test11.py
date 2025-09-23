@@ -1,4 +1,4 @@
-from pyhook import hook, trigger
+from pyhoox import hook, trigger
 
 @hook("before_pipeline_start")
 def log_stage(*args, **kwargs):

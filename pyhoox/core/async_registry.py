@@ -16,7 +16,7 @@ class AsyncHookRegistry(BaseHookRegistry):
         super().__init__()
         self._default_strategy = default_strategy
         
-    async def register(self, name: str, callback: AsyncHookCallback, **options) -> None:
+    def register(self, name: str, callback: AsyncHookCallback, **options) -> None:
         if not callable(callback):
             raise HookRegistrationError(f"Callback must be callable, got {type(callback)}")
             
@@ -57,7 +57,7 @@ class AsyncHookRegistry(BaseHookRegistry):
         self._hooks[name].append(hook_meta)
         self._hooks[name].sort(key=lambda h: h.priority)
         
-    async def unregister(self, name: str, callback: Optional[AsyncHookCallback] = None) -> None:
+    def unregister(self, name: str, callback: Optional[AsyncHookCallback] = None) -> None:
         if name not in self._hooks:
             raise HookNotFoundError(f"Hook '{name}' not found")
             

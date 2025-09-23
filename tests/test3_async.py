@@ -18,9 +18,9 @@ async def async_logger(data):
 def sync_notifier(data):
     print(f"[SYNC] Notification sent for: {data}")
 
-async def main():
+async def initialize():
     print("=== Test 3: Async Hooks Demo ===")
-    
+
     # Register async hooks
     pyhoox.use("async_processing", async_data_processor)
     pyhoox.use("async_processing", async_validator) 
@@ -41,5 +41,8 @@ async def main():
     filtered_results = await pyhoox.async_trigger_with_return("async_processing", data)
     print(f"Filtered results (non-None): {filtered_results}")
 
+def main():
+    asyncio.run(initialize())
+
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()

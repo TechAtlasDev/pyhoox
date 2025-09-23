@@ -53,6 +53,11 @@ class BaseHookRegistry(ABC):
         
     def clear_history(self) -> None:
         self._execution_history.clear()
+        
+    def _add_to_history(self, execution: HookExecution) -> None:
+        self._execution_history.append(execution)
+        if len(self._execution_history) > self._max_history:
+            self._execution_history = self._execution_history[-self._max_history:]
 
 class SyncHookRegistry(BaseHookRegistry):
     def __init__(self, default_strategy: ExecutionStrategy = ExecutionStrategy.SEQUENTIAL):
@@ -302,11 +307,6 @@ class SyncHookRegistry(BaseHookRegistry):
             if not self._hooks[name]:
                 del self._hooks[name]
                 
-    def _add_to_history(self, execution: HookExecution) -> None:
-        self._execution_history.append(execution)
-        if len(self._execution_history) > self._max_history:
-            self._execution_history = self._execution_history[-self._max_history:]
-            
     def __del__(self):
         if self._thread_pool:
             self._thread_pool.shutdown(wait=False)
